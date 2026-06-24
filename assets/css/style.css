@@ -1,0 +1,921 @@
+/* ==========================================================================
+   1. გლობალური სტილები & RESET
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #141414; /* მუქი, კინემატოგრაფიული ფონი */
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   2. ნავიგაცია და მენიუ (HEADER)
+   ========================================================================== */
+header {
+    background-color: #000000;
+    border-bottom: 2px solid #222;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    color: #bbb;
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav ul li a:hover {
+    color: #fff;
+    background-color: #1a1a1a;
+}
+
+/* ჩამოშლადი მენიუ (Submenu) */
+nav ul li ul {
+    display: none;
+    position: absolute;
+    background-color: #000000;
+    min-width: 180px;
+    top: 100%;
+    left: 0;
+    flex-direction: column;
+    border: 1px solid #222;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+nav ul li:hover ul {
+    display: flex;
+}
+
+/* ენების გადამრთველი */
+.lang-switcher a {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 8px;
+    transition: opacity 0.2s;
+}
+
+.lang-switcher a:hover {
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   3. მთავარი განლაგება (MAIN LAYOUT)
+   ========================================================================== */
+main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* ჰორიზონტალური ცენტრირება */
+    justify-content: center; /* ვერტიკალური ცენტრირება */
+}
+
+main > h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   4. ფორმების ერთიანი მუქი სტილი
+   ========================================================================== */
+form {
+    background: #1f1f1f;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    margin: 20px 0;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #aaa;
+    font-weight: 500;
+}
+
+form input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    background-color: #2b2b2b;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #ffcc00;
+    background-color: #333;
+}
+
+form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    background-color: #2b2b2b;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 1rem;
+    box-sizing: border-box;
+    resize: none; /* გაწელვის გაუქმება */
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+form textarea:focus {
+    outline: none;
+    border-color: #ffcc00;
+    background-color: #333;
+}
+
+form button {
+    background-color: #ffcc00; /* ოქროსფერი/ყვითელი აქცენტი */
+    color: #000;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+form button:hover {
+    background-color: #e6b800;
+}
+
+form button:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   5. კომპონენტი: სლაიდ-შოუ (SLIDESHOW)
+   ========================================================================== */
+.slideshow-container {
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    border: 1px solid #222;
+}
+
+.mySlides {
+    display: none;
+}
+
+.slideshow-container img {
+    width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    transition: 0.3s ease;
+    background-color: rgba(0,0,0,0.4);
+    user-select: none;
+    border-radius: 0 5px 5px 0;
+}
+
+.next {
+    right: 0;
+    border-radius: 5px 0 0 5px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(255, 204, 0, 0.8);
+    color: #000;
+}
+
+.fade {
+    animation-name: fade;
+    animation-duration: 1s;
+}
+
+@keyframes fade {
+    from { opacity: .4 } 
+    to { opacity: 1 }
+}
+
+/* ==========================================================================
+   6. კომპონენტი: შეტყობინების ყუთები (ALERT BOXES)
+   ========================================================================== */
+.alert {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.alert-success {
+    background-color: #1c3d27;
+    border: 1px solid #2e6943;
+    color: #8edfa6;
+}
+
+.alert-success h3 {
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+}
+
+.reg-details {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #2e6943;
+    font-size: 0.85rem;
+    color: #bbf7cb;
+}
+
+.alert-danger {
+    background-color: #4a1c1c;
+    border: 1px solid #7a2a2a;
+    color: #ff9999;
+    text-align: center;
+}
+
+/* ==========================================================================
+   7. გვერდი: ავტორიზაცია & რეგისტრაცია (LOGIN & REGISTER)
+   ========================================================================== */
+.form-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.form-subtitle {
+    color: #aaa;
+    font-size: 0.95rem;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-redirect {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.form-redirect a {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.form-redirect a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   8. გვერდი: კონტაქტი (CONTACT PAGE)
+   ========================================================================== */
+.contact-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-header h2 {
+    font-size: 2.2rem;
+    color: #ffcc00;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.contact-header p {
+    color: #aaa;
+    font-size: 1.05rem;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info {
+    background: #1f1f1f;
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.contact-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.contact-info > p {
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.info-links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.info-item .icon {
+    font-size: 2rem;
+    background: #2b2b2b;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #444;
+}
+
+.info-item h4 {
+    font-size: 1.05rem;
+    color: #ffcc00;
+    margin-bottom: 4px;
+}
+
+.info-item p {
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+.contact-form-box {
+    width: 100%;
+}
+
+form.actual-contact-form {
+    max-width: 100%; 
+    margin: 0;
+}
+
+.form-group {
+    width: 100%;
+}
+
+/* ==========================================================================
+   9. გვერდი: ჩვენ შესახებ (INFO / ABOUT US)
+   ========================================================================== */
+.info-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.info-hero {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 30px;
+}
+
+.info-hero h1 {
+    font-size: 2.5rem;
+    color: #ffcc00;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.info-hero .subtitle {
+    color: #aaa;
+    font-size: 1.1rem;
+}
+
+.info-content {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    align-items: start;
+}
+
+.info-text {
+    flex: 1.2;
+    min-width: 300px;
+}
+
+.info-text h2 {
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.info-text p {
+    line-height: 1.7;
+    font-size: 1.05rem;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+/* სტატისტიკა */
+.info-stats {
+    flex: 1;
+    min-width: 300px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+.stat-box {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-3px);
+    border-color: #ffcc00;
+}
+
+.stat-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 2.2rem;
+    color: #ffcc00;
+}
+
+.stat-box p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* გუნდის სექცია */
+.team-section {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.team-section h2 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 40px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: #1f1f1f;
+    padding: 40px 20px;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    border: 1px solid #333;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffcc00;
+}
+
+.team-avatar {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    background: #2b2b2b;
+    width: 90px;
+    height: 90px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #444;
+}
+
+.team-card h3 {
+    margin: 15px 0 5px 0;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.team-card p {
+    margin: 0;
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   10. ქვედა კოლონტიტული (FOOTER)
+   ========================================================================== */
+footer {
+    background-color: #000000;
+    border-top: 2px solid #222;
+    color: #666;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto; /* ყოველთვის რჩება ეკრანის დაბლა */
+}
+
+.social-links a {
+    color: #aaa;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.2s;
+}
+
+.social-links a:hover {
+    color: #ffcc00;
+}
+
+/* ==========================================================================
+   11. რესპონსივი (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .contact-info {
+        padding: 25px;
+    }
+    .info-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .info-text h2 {
+        text-align: center;
+    }
+    .info-hero h1 {
+        font-size: 2rem;
+    }
+    form {
+        padding: 25px;
+    }
+    .slideshow-container img {
+        height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* ==========================================================================
+   12. მთავარი გვერდი: ფილმების ბადე (MOVIES GRID)
+   ========================================================================= */
+.movies-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.section-title h2 {
+    font-size: 1.8rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+/* გრიდის განლაგება */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+/* ფილმის ბარათი */
+.movie-card {
+    background: #1f1f1f;
+    border: 1px solid #222;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffcc00;
+}
+
+/* პოსტერის კონტეინერი */
+.movie-poster {
+    position: relative;
+    width: 100%;
+    background-color: #2b2b2b;
+}
+
+.movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* რეიტინგის Badge */
+.movie-rating {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 204, 0, 0.9);
+    color: #000;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+/* ფილმის ინფორმაცია */
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h3 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* თუ სათაური გრძელია, ბოლოში სამ წერტილს დასვამს */
+}
+
+.movie-info p {
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+/* ყურების ღილაკი */
+.btn-watch {
+    display: block;
+    text-align: center;
+    background-color: #2b2b2b;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid #444;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-watch:hover {
+    background-color: #ffcc00;
+    color: #000;
+    border-color: #ffcc00;
+}
+
+/* რესპონსივი მობილურებისთვის */
+@media (max-width: 500px) {
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+    .movie-poster {
+        height: 240px;
+    }
+    .section-title {
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   13. ფილმის დეტალების გვერდი (MOVIE DETAILS)
+   ========================================================================== */
+.movie-details-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.movie-details-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+    background: #1f1f1f;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    align-items: start;
+}
+
+/* პოსტერის სექცია */
+.details-poster {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #444;
+}
+
+.details-poster img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.details-rating {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: #ffcc00;
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-top: 1px solid #333;
+}
+
+/* ტექსტური ინფორმაცია */
+.details-info h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.movie-meta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    font-size: 1rem;
+    color: #aaa;
+}
+
+.movie-meta span {
+    background: #2b2b2b;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #444;
+}
+
+.movie-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 35px;
+}
+
+/* დიდი ყურების ღილაკი */
+.btn-play {
+    background-color: #ffcc00;
+    color: #000;
+    border: none;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-play:hover {
+    background-color: #e6b800;
+}
+
+.btn-play:active {
+    transform: scale(0.98);
+}
+
+/* რესპონსივი მობილურებისთვის */
+@media (max-width: 768px) {
+    .movie-details-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 20px;
+    }
+    .details-poster {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    .details-info h1 {
+        font-size: 2rem;
+        text-align: center;
+    }
+    .movie-meta {
+        justify-content: center;
+    }
+    .btn-play {
+        width: 100%;
+    }
+}
